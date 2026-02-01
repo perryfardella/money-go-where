@@ -52,6 +52,16 @@ export const addNumber = mutation({
   },
 });
 
+export const deleteFirstNumber = mutation({
+  args: {},
+  handler: async (ctx) => {
+    const firstNumber = await ctx.db.query("numbers").order("desc").first();
+    if (firstNumber) {
+      await ctx.db.delete(firstNumber._id);
+    }
+  },
+});
+
 // You can fetch data from and send data to third-party APIs via an action:
 export const myAction = action({
   // Validators for arguments.

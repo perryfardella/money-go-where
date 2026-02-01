@@ -71,7 +71,7 @@ function Content() {
       count: 10,
     }) ?? {};
   const addNumber = useMutation(api.myFunctions.addNumber);
-
+  const deleteFirstNumber = useMutation(api.myFunctions.deleteFirstNumber);
   if (viewer === undefined || numbers === undefined) {
     return (
       <div className="mx-auto">
@@ -124,6 +124,14 @@ function Content() {
           }}
         >
           + Generate random number
+        </button>
+        <button
+          className="bg-slate-700 hover:bg-slate-800 dark:bg-slate-600 dark:hover:bg-slate-500 text-white text-sm font-medium px-6 py-3 rounded-lg cursor-pointer transition-all duration-200 shadow-md hover:shadow-lg hover:scale-[1.02] active:scale-[0.98]"
+          onClick={() => {
+            void deleteFirstNumber();
+          }}
+        >
+          - Delete first number
         </button>
         <div className="bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-600 rounded-xl p-4 shadow-sm">
           <p className="font-semibold text-slate-800 dark:text-slate-200 mb-2">
